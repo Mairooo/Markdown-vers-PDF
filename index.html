@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown vers PDF</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__name">Markdown&nbsp;vers&nbsp;PDF</span>
+      </div>
+
+      <button id="newDocBtn" class="side-action">Nouveau document</button>
+
+      <label class="upload" id="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept=".md,.markdown,text/markdown" hidden />
+        Importer un fichier .md
+      </label>
+
+      <hr class="sep" />
+
+      <div class="controls">
+        <p class="controls__title">Style du rendu (IA)</p>
+
+        <label class="field">
+          <span>Thème</span>
+          <select id="theme">
+            <option value="minimaliste">Minimaliste</option>
+            <option value="corporate">Corporate</option>
+            <option value="sombre">Sombre</option>
+            <option value="journal">Journal / éditorial</option>
+          </select>
+        </label>
+
+        <label class="field field--row">
+          <span>Couleur d'accent</span>
+          <input type="color" id="accent" value="#22b07d" />
+        </label>
+
+        <label class="field">
+          <span>Bordures des tableaux</span>
+          <select id="borders">
+            <option value="grille complète">Grille complète</option>
+            <option value="lignes horizontales fines">Lignes horizontales fines</option>
+            <option value="aucune bordure">Aucune bordure</option>
+          </select>
+        </label>
+
+        <label class="field field--row">
+          <span>Lignes alternées (zébré)</span>
+          <input type="checkbox" id="zebra" checked />
+        </label>
+
+        <label class="field">
+          <span>Typographie</span>
+          <select id="font">
+            <option value="sans-serif moderne (système)">Sans-serif moderne</option>
+            <option value="serif élégant (Georgia)">Serif élégant</option>
+            <option value="monospace">Monospace</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Consignes (optionnel)</span>
+          <textarea id="extra" rows="2"
+            placeholder="ex : en-têtes en majuscules, coins arrondis…"></textarea>
+        </label>
+      </div>
+
+      <button id="generateBtn" class="btn-generate">Générer l'aperçu (IA)</button>
+      <p id="status" class="status"></p>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="doc-name">
+          <span class="doc-name__label">NOM DU PDF</span>
+          <input id="docName" class="doc-name__input" value="document" />
+        </div>
+        <button id="downloadBtn" class="btn-download" disabled>Télécharger PDF</button>
+      </header>
+
+      <main class="panes">
+        <section class="editor-pane" id="editorDrop">
+          <div class="gutter" id="gutter">1</div>
+          <textarea id="md" class="code" spellcheck="false"
+            placeholder="Tapez votre Markdown ici, ou importez un fichier .md…"></textarea>
+        </section>
+
+        <section class="preview-pane">
+          <button id="toggleCode" class="code-toggle" title="Afficher le code HTML / CSS"
+                  aria-label="Basculer code et aperçu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </button>
+          <div id="preview" class="preview">
+            <div class="preview__empty">Cliquez sur « Générer l'aperçu (IA) ».</div>
+          </div>
+          <pre id="codeView" class="code-view" hidden></pre>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
